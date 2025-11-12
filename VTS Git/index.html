@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Fullstack Trainee Portfolio</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0f111a;
+  color: #f5f5f5;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background-color: #16192a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #00f2fe;
+}
+
+.logo span {
+  color: #4facfe;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #00f2fe;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 120px;
+  background: linear-gradient(135deg, #141627, #0f111a);
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #00f2fe;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn, .btn-outline {
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn {
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+  color: #0f111a;
+}
+
+.btn-outline {
+  border: 2px solid #00f2fe;
+  color: #00f2fe;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-outline:hover {
+  background: #00f2fe;
+  color: #0f111a;
+}
+
+.hero-img img {
+  width: 400px;
+  border-radius: 50%;
+  border: 4px solid #00f2fe;
+}
+
+/* ABOUT */
+.about {
+  padding: 80px 100px;
+  text-align: center;
+  background-color: #0f111a;
+}
+
+.about h2 {
+  color: #00f2fe;
+  margin-bottom: 20px;
+}
+
+/* SKILLS */
+.skills {
+  padding: 80px 100px;
+  background-color: #151728;
+  text-align: center;
+}
+
+.skills h2 {
+  color: #00f2fe;
+  margin-bottom: 40px;
+}
+
+.skill-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.skill {
+  background: #1c1e33;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #00f2fe33;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.skill:hover {
+  transform: scale(1.05);
+}
+
+/* PROJECTS */
+.projects {
+  padding: 80px 100px;
+  background-color: #0f111a;
+  text-align: center;
+}
+
+.projects h2 {
+  color: #00f2fe;
+  margin-bottom: 40px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: #16192a;
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* CONTACT */
+.contact {
+  background-color: #151728;
+  padding: 80px 100px;
+  text-align: center;
+}
+
+.contact h2 {
+  color: #00f2fe;
+  margin-bottom: 30px;
+}
+
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background-color: #1c1e33;
+  color: #fff;
+}
+
+button {
+  background: linear-gradient(90deg, #00f2fe, #4facfe);
+  border: none;
+  color: #0f111a;
+  padding: 12px;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* FOOTER */
+footer {
+  background: #0b0d17;
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="logo">AI<span>Portfolio</span></div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Hello, I'm <span>Silveya</span></h1>
+      <p>AI Fullstack Trainee | Web Developer | Machine Learning Enthusiast</p>
+      <div class="buttons">
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://via.placeholder.com/400x400" alt="Profile Image" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      I'm an AI Fullstack Trainee with a passion for combining intelligent automation and scalable web development.
+      I specialize in building end-to-end AI-driven web solutions — from model design to cloud deployment.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills">
+    <h2>Technical Skills</h2>
+    <div class="skill-container">
+      <div class="skill">Python</div>
+      <div class="skill">Machine Learning</div>
+      <div class="skill">TensorFlow / PyTorch</div>
+      <div class="skill">React.js</div>
+      <div class="skill">Node.js</div>
+      <div class="skill">Express</div>
+      <div class="skill">MongoDB</div>
+      <div class="skill">HTML / CSS / JS</div>
+      <div class="skill">RESTful APIs</div>
+      <div class="skill">Git / GitHub</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="https://via.placeholder.com/300x200" alt="AI Chatbot">
+        <h3>AI Chatbot</h3>
+        <p>Developed a conversational chatbot using Python, NLP, and OpenAI API.</p>
+      </div>
+      <div class="project-card">
+        <img src="https://via.placeholder.com/300x200" alt="Recommendation System">
+        <h3>Recommendation System</h3>
+        <p>Built ML model to recommend content using collaborative filtering.</p>
+      </div>
+      <div class="project-card">
+        <img src="https://via.placeholder.com/300x200" alt="Fullstack Dashboard">
+        <h3>Fullstack Dashboard</h3>
+        <p>MERN-based analytics dashboard with live data visualization.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Silveya | AI Fullstack Trainee Portfolio</p>
+  </footer>
+</body>
+</html>
